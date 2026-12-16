@@ -1,0 +1,12 @@
+{
+  "name": "Terepjáró",
+  "short_name": "Terepjáró",
+  "description": "Oldalnézetes terepjárós vezetős játék",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1d2a21",
+  "theme_color": "#2b3a2f",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

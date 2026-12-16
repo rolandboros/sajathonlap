@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2b3a2f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Terepjáró</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1d2a21;font-family:system-ui,sans-serif;
+    touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .pedal{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));width:min(26vw,170px);height:min(34vh,130px);
+    border-radius:18px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);color:#fff;
+    font-weight:800;font-size:clamp(14px,3.4vw,22px);display:flex;align-items:center;justify-content:center;
+    text-align:center;backdrop-filter:blur(2px);touch-action:none}
+  .pedal.on{background:rgba(255,200,60,.55)}
+  #brake{left:max(14px,env(safe-area-inset-left))}
+  #gas{right:max(14px,env(safe-area-inset-right))}
+  #overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
+    background:rgba(10,20,14,.72);color:#fff;text-align:center;gap:10px;padding:20px}
+  #overlay h1{margin:0;font-size:clamp(28px,7vw,54px)}
+  #overlay p{margin:0;font-size:clamp(14px,3vw,20px);opacity:.9}
+  #start{margin-top:8px;font-size:clamp(18px,4vw,28px);padding:12px 36px;border:0;border-radius:14px;
+    background:#f5b82e;color:#222;font-weight:800}
+  .hide{display:none!important}
+  #rot{position:fixed;inset:0;background:#1d2a21;color:#fff;display:none;align-items:center;justify-content:center;
+    font-size:22px;text-align:center;padding:30px;z-index:9}
+  @media (orientation:portrait){#rot{display:flex}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="brake" class="pedal">FÉK /<br>HÁTRA</div>
+<div id="gas" class="pedal">GÁZ</div>
+<div id="overlay">
+  <h1 id="title">Terepjáró</h1>
+  <p id="msg">Vezesd a terepjárót minél messzebb a dombokon át!<br>Gyűjts üzemanyagot ⛽ és érméket 🪙, ne borulj fel.</p>
+  <p id="stats"></p>
+  <button id="start">Indítás</button>
+  <p style="font-size:13px;opacity:.7">Telefonon: jobb oldali gomb = gáz, bal = fék. Gépen: ←/→ vagy A/D.<br>Levegőben a gázzal hátra, a fékkel előre dönthetsz.</p>
+</div>
+<div id="rot">📱 Fordítsd a telefont fekvő helyzetbe</div>
+<script src="game.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
