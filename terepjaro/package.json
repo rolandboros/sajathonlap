@@ -1,0 +1,6 @@
+{
+  "name": "terepjaro",
+  "private": true,
+  "scripts": { "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=game.js" },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "^0.187.0" }
+}

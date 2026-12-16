@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#2b3a2f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Terepjáró</title>
+<title>Terepjáró 3D</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -14,13 +14,21 @@
   html,body{margin:0;height:100%;overflow:hidden;background:#1d2a21;font-family:system-ui,sans-serif;
     touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-  .pedal{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));width:min(26vw,170px);height:min(34vh,130px);
-    border-radius:18px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);color:#fff;
-    font-weight:800;font-size:clamp(14px,3.4vw,22px);display:flex;align-items:center;justify-content:center;
-    text-align:center;backdrop-filter:blur(2px);touch-action:none}
-  .pedal.on{background:rgba(255,200,60,.55)}
-  #brake{left:max(14px,env(safe-area-inset-left))}
-  #gas{right:max(14px,env(safe-area-inset-right))}
+  .btn{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));height:min(30vh,110px);
+    border-radius:18px;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.5);color:#fff;
+    font-weight:800;font-size:clamp(14px,3.2vw,22px);display:flex;align-items:center;justify-content:center;
+    text-align:center;touch-action:none}
+  .btn.on{background:rgba(255,200,60,.6)}
+  #left{left:max(14px,env(safe-area-inset-left));width:min(17vw,110px)}
+  #right{left:calc(max(14px,env(safe-area-inset-left)) + min(17vw,110px) + 12px);width:min(17vw,110px)}
+  #gas{right:max(14px,env(safe-area-inset-right));width:min(20vw,140px)}
+  #brake{right:calc(max(14px,env(safe-area-inset-right)) + min(20vw,140px) + 12px);width:min(17vw,110px)}
+  .top{position:fixed;top:max(10px,env(safe-area-inset-top));width:46px;height:46px;border-radius:12px;
+    background:rgba(0,0,0,.4);color:#fff;border:1px solid rgba(255,255,255,.4);font-size:22px;
+    display:flex;align-items:center;justify-content:center;touch-action:none}
+  #hud{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));color:#fff;
+    background:rgba(0,0,0,.4);padding:8px 14px;border-radius:12px;font-weight:700;line-height:1.35;font-size:15px}
+  #hud b{font-size:26px}
   #overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
     background:rgba(10,20,14,.72);color:#fff;text-align:center;gap:10px;padding:20px}
   #overlay h1{margin:0;font-size:clamp(28px,7vw,54px)}
@@ -35,14 +43,19 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="brake" class="pedal">FÉK /<br>HÁTRA</div>
-<div id="gas" class="pedal">GÁZ</div>
+<div id="hud"><b id="spd">0</b> km/h<br>🪙 <span id="coins">0</span> · <span id="trip">0</span> m</div>
+<div id="cam" class="top" style="right:max(10px,env(safe-area-inset-right))">📷</div>
+<div id="flip" class="top" style="right:calc(max(10px,env(safe-area-inset-right)) + 56px)">↺</div>
+<div id="snd" class="top" style="right:calc(max(10px,env(safe-area-inset-right)) + 112px)">🔊</div>
+<div id="left" class="btn">◀</div><div id="right" class="btn">▶</div>
+<div id="brake" class="btn">FÉK /<br>HÁTRA</div><div id="gas" class="btn">GÁZ</div>
 <div id="overlay">
-  <h1 id="title">Terepjáró</h1>
-  <p id="msg">Vezesd a terepjárót minél messzebb a dombokon át!<br>Gyűjts üzemanyagot ⛽ és érméket 🪙, ne borulj fel.</p>
+  <h1>Terepjáró 3D</h1>
+  <p>Szabad terepvezetés dombok között. Hajts bárhová, gyűjtsd az érméket 🪙!</p>
   <p id="stats"></p>
   <button id="start">Indítás</button>
-  <p style="font-size:13px;opacity:.7">Telefonon: jobb oldali gomb = gáz, bal = fék. Gépen: ←/→ vagy A/D.<br>Levegőben a gázzal hátra, a fékkel előre dönthetsz.</p>
+  <p style="font-size:13px;opacity:.7">Telefon: bal oldalt kormány ◀ ▶, jobb oldalt gáz és fék/hátra.<br>
+  Gép: W/S vagy ↑/↓ gáz-fék, A/D vagy ←/→ kormány, C kamera, R visszaállítás.</p>
 </div>
 <div id="rot">📱 Fordítsd a telefont fekvő helyzetbe</div>
 <script src="game.js"></script>
